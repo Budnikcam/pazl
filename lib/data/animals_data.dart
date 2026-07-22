@@ -1,0 +1,268 @@
+import '../models/animal.dart';
+
+const List<Continent> continents = [
+  Continent(
+    id: 'europe',
+    nameKey: 'continent_europe',
+    icon: '🦊',
+    colorValue: 0xFF81C784,
+    animals: [
+      Animal(
+        id: 'europe_fox',
+        continentId: 'europe',
+        imageAsset: 'assets/images/animals/europe_fox.png',
+        nameKey: 'animal_fox',
+      ),
+      Animal(
+        id: 'europe_rabbit',
+        continentId: 'europe',
+        imageAsset: 'assets/images/animals/europe_rabbit.png',
+        nameKey: 'animal_rabbit',
+      ),
+      Animal(
+        id: 'europe_squirrel',
+        continentId: 'europe',
+        imageAsset: 'assets/images/animals/europe_squirrel.png',
+        nameKey: 'animal_squirrel',
+      ),
+      Animal(
+        id: 'europe_bison',
+        continentId: 'europe',
+        imageAsset: 'assets/images/animals/europe_bison.png',
+        nameKey: 'animal_bison',
+      ),
+      Animal(
+        id: 'europe_wolf',
+        continentId: 'europe',
+        imageAsset: 'assets/images/animals/europe_wolf.png',
+        nameKey: 'animal_wolf',
+      ),
+      Animal(
+        id: 'europe_mink',
+        continentId: 'europe',
+        imageAsset: 'assets/images/animals/europe_mink.png',
+        nameKey: 'animal_mink',
+      ),
+    ],
+  ),
+  Continent(
+    id: 'asia',
+    nameKey: 'continent_asia',
+    icon: '🐯',
+    colorValue: 0xFFFFB74D,
+    animals: [
+      Animal(
+        id: 'asia_tiger',
+        continentId: 'asia',
+        imageAsset: 'assets/images/animals/asia_tiger.png',
+        nameKey: 'animal_tiger',
+      ),
+      Animal(
+        id: 'asia_moose',
+        continentId: 'asia',
+        imageAsset: 'assets/images/animals/asia_moose.png',
+        nameKey: 'animal_moose',
+      ),
+      Animal(
+        id: 'asia_brown_bear',
+        continentId: 'asia',
+        imageAsset: 'assets/images/animals/asia_brown_bear.png',
+        nameKey: 'animal_brown_bear',
+      ),
+      Animal(
+        id: 'asia_panda',
+        continentId: 'asia',
+        imageAsset: 'assets/images/animals/asia_panda.png',
+        nameKey: 'animal_panda',
+      ),
+      Animal(
+        id: 'asia_snow_leopard',
+        continentId: 'asia',
+        imageAsset: 'assets/images/animals/asia_snow_leopard.png',
+        nameKey: 'animal_snow_leopard',
+      ),
+      Animal(
+        id: 'asia_antelope',
+        continentId: 'asia',
+        imageAsset: 'assets/images/animals/asia_antelope.png',
+        nameKey: 'animal_antelope',
+      ),
+    ],
+  ),
+  Continent(
+    id: 'africa',
+    nameKey: 'continent_africa',
+    icon: '🦁',
+    colorValue: 0xFFFFD54F,
+    animals: [
+      Animal(
+        id: 'africa_lion',
+        continentId: 'africa',
+        imageAsset: 'assets/images/animals/africa_lion.png',
+        nameKey: 'animal_lion',
+      ),
+      Animal(
+        id: 'africa_elephant',
+        continentId: 'africa',
+        imageAsset: 'assets/images/animals/africa_elephant.png',
+        nameKey: 'animal_elephant',
+      ),
+      Animal(
+        id: 'africa_giraffe',
+        continentId: 'africa',
+        imageAsset: 'assets/images/animals/africa_giraffe.png',
+        nameKey: 'animal_giraffe',
+      ),
+      Animal(
+        id: 'africa_zebra',
+        continentId: 'africa',
+        imageAsset: 'assets/images/animals/africa_zebra.png',
+        nameKey: 'animal_zebra',
+      ),
+      Animal(
+        id: 'africa_hippopotamus',
+        continentId: 'africa',
+        imageAsset: 'assets/images/animals/africa_hippopotamus.png',
+        nameKey: 'animal_hippopotamus',
+      ),
+      Animal(
+        id: 'africa_gorilla',
+        continentId: 'africa',
+        imageAsset: 'assets/images/animals/africa_gorilla.png',
+        nameKey: 'animal_gorilla',
+      ),
+    ],
+  ),
+  Continent(
+    id: 'australia',
+    nameKey: 'continent_australia',
+    icon: '🦘',
+    colorValue: 0xFF4FC3F7,
+    animals: [
+      Animal(
+        id: 'australia_kangaroo',
+        continentId: 'australia',
+        imageAsset: 'assets/images/animals/australia_kangaroo.png',
+        nameKey: 'animal_kangaroo',
+      ),
+      Animal(
+        id: 'australia_koala',
+        continentId: 'australia',
+        imageAsset: 'assets/images/animals/australia_koala.png',
+        nameKey: 'animal_koala',
+      ),
+      Animal(
+        id: 'australia_platypus',
+        continentId: 'australia',
+        imageAsset: 'assets/images/animals/australia_platypus.png',
+        nameKey: 'animal_platypus',
+      ),
+      Animal(
+        id: 'australia_quokka',
+        continentId: 'australia',
+        imageAsset: 'assets/images/animals/australia_quokka.png',
+        nameKey: 'animal_quokka',
+      ),
+      Animal(
+        id: 'australia_crocodile',
+        continentId: 'australia',
+        imageAsset: 'assets/images/animals/australia_crocodile.png',
+        nameKey: 'animal_crocodile',
+      ),
+      Animal(
+        id: 'australia_dingo',
+        continentId: 'australia',
+        imageAsset: 'assets/images/animals/australia_dingo.png',
+        nameKey: 'animal_dingo',
+      ),
+    ],
+  ),
+  Continent(
+    id: 'north_america',
+    nameKey: 'continent_north_america',
+    icon: '🐻',
+    colorValue: 0xFFA1887F,
+    animals: [
+      Animal(
+        id: 'north_america_raccoon',
+        continentId: 'north_america',
+        imageAsset: 'assets/images/animals/north_america_raccoon.png',
+        nameKey: 'animal_raccoon',
+      ),
+      Animal(
+        id: 'north_america_deer',
+        continentId: 'north_america',
+        imageAsset: 'assets/images/animals/north_america_deer.png',
+        nameKey: 'animal_deer',
+      ),
+      Animal(
+        id: 'north_america_cougar',
+        continentId: 'north_america',
+        imageAsset: 'assets/images/animals/north_america_cougar.png',
+        nameKey: 'animal_cougar',
+      ),
+      Animal(
+        id: 'north_america_beaver',
+        continentId: 'north_america',
+        imageAsset: 'assets/images/animals/north_america_beaver.png',
+        nameKey: 'animal_beaver',
+      ),
+      Animal(
+        id: 'north_america_grizzly',
+        continentId: 'north_america',
+        imageAsset: 'assets/images/animals/north_america_grizzly.png',
+        nameKey: 'animal_grizzly',
+      ),
+      Animal(
+        id: 'north_america_coyote',
+        continentId: 'north_america',
+        imageAsset: 'assets/images/animals/north_america_coyote.png',
+        nameKey: 'animal_coyote',
+      ),
+    ],
+  ),
+  Continent(
+    id: 'south_america',
+    nameKey: 'continent_south_america',
+    icon: '🦜',
+    colorValue: 0xFFE57373,
+    animals: [
+      Animal(
+        id: 'south_america_anteater',
+        continentId: 'south_america',
+        imageAsset: 'assets/images/animals/south_america_anteater.png',
+        nameKey: 'animal_anteater',
+      ),
+      Animal(
+        id: 'south_america_jaguar',
+        continentId: 'south_america',
+        imageAsset: 'assets/images/animals/south_america_jaguar.png',
+        nameKey: 'animal_jaguar',
+      ),
+      Animal(
+        id: 'south_america_capybara',
+        continentId: 'south_america',
+        imageAsset: 'assets/images/animals/south_america_capybara.png',
+        nameKey: 'animal_capybara',
+      ),
+      Animal(
+        id: 'south_america_sloth',
+        continentId: 'south_america',
+        imageAsset: 'assets/images/animals/south_america_sloth.png',
+        nameKey: 'animal_sloth',
+      ),
+      Animal(
+        id: 'south_america_llama',
+        continentId: 'south_america',
+        imageAsset: 'assets/images/animals/south_america_llama.png',
+        nameKey: 'animal_llama',
+      ),
+      Animal(
+        id: 'south_america_armadillo',
+        continentId: 'south_america',
+        imageAsset: 'assets/images/animals/south_america_armadillo.png',
+        nameKey: 'animal_armadillo',
+      ),
+    ],
+  ),
+];

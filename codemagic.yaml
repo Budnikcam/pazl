@@ -1,0 +1,69 @@
+# Codemagic CI for GEO Pazl (Flutter)
+# Docs: https://docs.codemagic.io/flutter/flutter-projects/
+#
+# Workflows:
+#   ios-compile-check  — без Apple Developer: проверяет, что iOS-проект собирается
+#   ios-testflight     — нужен Apple Developer + API key в Codemagic (подписанный IPA → TestFlight)
+
+workflows:
+  ios-compile-check:
+    name: iOS compile check (no signing)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Build iOS without codesign
+        script: |
+          flutter build ios --release --no-codesign
+    artifacts:
+      - build/ios/**/*.app
+      - /tmp/xcodebuild_logs/*.log
+
+  ios-testflight:
+    name: iOS signed IPA → TestFlight
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    # Имя ключа из Codemagic → Team settings → Integrations → Developer Portal
+    integrations:
+      app_store_connect: GEO Pazl ASC Key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.kids.animalpuzzle
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      vars:
+        APP_ID: com.kids.animalpuzzle
+    scripts:
+      - name: Set up code signing
+        script: |
+          xcode-project use-profiles
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Install CocoaPods
+        script: |
+          find . -name "Podfile" -execdir pod install \;
+      - name: Flutter build ipa
+        script: |
+          flutter build ipa --release \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # beta_groups:
+        #   - Internal Testers

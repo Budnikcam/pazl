@@ -1,0 +1,30 @@
+name: animal_puzzle
+description: GEO Pazl — kids jigsaw with 36 animals across 6 continents. Offline, no ads.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  provider: ^6.1.5
+  audioplayers: ^6.6.0
+  confetti: ^0.8.0
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/animals/
+    - assets/audio/
+    - assets/branding/
+    - lib/localization/ru.json
+    - lib/localization/en.json

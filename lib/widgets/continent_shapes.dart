@@ -1,0 +1,111 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+
+/// Real continent outlines from Natural Earth 110m (simplified).
+class ContinentShapes {
+  ContinentShapes._();
+
+  static const Size mapSize = Size(1000, 500);
+
+  static Path pathFor(String continentId) {
+    switch (continentId) {
+      case 'north_america':
+        return _northAmerica();
+      case 'south_america':
+        return _southAmerica();
+      case 'europe':
+        return _europe();
+      case 'africa':
+        return _africa();
+      case 'asia':
+        return _asia();
+      case 'australia':
+        return _australia();
+      default:
+        return Path();
+    }
+  }
+
+  /// Label / tap-friendly point inside each continent.
+  static Offset anchorFor(String continentId) {
+    switch (continentId) {
+      case 'north_america':
+        return const Offset(217.93, 93.87);
+      case 'south_america':
+        return const Offset(352.40, 330.51);
+      case 'europe':
+        return const Offset(546.04, 76.46);
+      case 'africa':
+        return const Offset(506.98, 196.76);
+      case 'asia':
+        return const Offset(788.21, 167.07);
+      case 'australia':
+        return const Offset(873.38, 381.45);
+      default:
+        return const Offset(500, 250);
+    }
+  }
+
+  static Path _rings(List<List<Offset>> rings) {
+    final path = Path();
+    for (final ring in rings) {
+      if (ring.isEmpty) continue;
+      path.moveTo(ring.first.dx, ring.first.dy);
+      for (var i = 1; i < ring.length; i++) {
+        path.lineTo(ring[i].dx, ring[i].dy);
+      }
+      path.close();
+    }
+    return path;
+  }
+
+  static Path _northAmerica() => _rings(const [
+        [Offset(158.78, 124.14), Offset(146.01, 117.83), Offset(144.86, 112.66), Offset(137.46, 105.9), Offset(138.87, 100.29), Offset(123.68, 86.94), Offset(118.19, 89.98), Offset(108.34, 85.15), Offset(108.37, 52.72), Offset(120.82, 55.52), Offset(144.06, 50.06), Offset(150.68, 53.52), Offset(154.38, 51.18), Offset(154.75, 53.79), Offset(179.87, 55.5), Offset(183.62, 57.25), Offset(179.71, 58.96), Offset(184.73, 59.7), Offset(197.55, 60.75), Offset(200.58, 59.01), Offset(197.74, 57.55), Offset(199.54, 56.37), Offset(205.14, 55.86), Offset(218.18, 59.84), Offset(228.7, 56.63), Offset(233.0, 57.8), Offset(232.98, 61.06), Offset(238.24, 54.93), Offset(232.02, 51.41), Offset(235.53, 45.1), Offset(242.01, 47.18), Offset(248.47, 56.98), Offset(252.18, 54.28), Offset(255.5, 56.5), Offset(257.36, 61.38), Offset(262.44, 52.13), Offset(274.22, 54.61), Offset(273.93, 61.69), Offset(261.75, 63.59), Offset(238.22, 83.11), Offset(236.99, 89.83), Offset(241.07, 90.41), Offset(243.62, 96.25), Offset(271.46, 102.94), Offset(271.87, 109.39), Offset(278.02, 116.52), Offset(281.66, 111.85), Offset(278.25, 104.59), Offset(287.39, 98.16), Offset(281.9, 90.33), Offset(285.18, 86.72), Offset(283.04, 78.21), Offset(294.89, 77.78), Offset(306.69, 82.55), Offset(307.53, 89.8), Offset(312.08, 92.37), Offset(320.6, 85.05), Offset(329.45, 96.66), Offset(328.34, 98.83), Offset(340.74, 104.74), Offset(345.32, 113.29), Offset(333.24, 119.85), Offset(315.56, 119.9), Offset(302.49, 131.65), Offset(319.29, 123.34), Offset(321.75, 125.03), Offset(319.12, 127.34), Offset(320.91, 133.66), Offset(329.11, 134.88), Offset(331.89, 131.01), Offset(333.88, 134.76), Offset(316.32, 142.69), Offset(321.04, 136.92), Offset(313.51, 137.46), Offset(311.69, 130.81), Offset(307.67, 129.49), Offset(301.37, 137.9), Offset(292.04, 137.93), Offset(270.31, 149.4), Offset(270.69, 136.73), Offset(254.51, 126.54), Offset(245.44, 127.1), Offset(236.62, 122.8), Offset(166.67, 124.14)],
+        [Offset(158.78, 124.14), Offset(236.62, 122.8), Offset(245.44, 127.1), Offset(254.51, 126.54), Offset(270.69, 136.73), Offset(270.31, 149.4), Offset(292.04, 137.93), Offset(301.37, 137.9), Offset(307.67, 129.49), Offset(311.69, 130.81), Offset(313.99, 138.59), Offset(305.23, 142.47), Offset(303.26, 147.12), Offset(305.65, 149.53), Offset(295.25, 151.96), Offset(300.15, 151.97), Offset(294.58, 152.58), Offset(291.93, 158.83), Offset(290.2, 156.9), Offset(289.05, 164.77), Offset(287.92, 158.1), Offset(286.14, 161.24), Offset(289.65, 170.51), Offset(274.07, 184.69), Offset(277.62, 200.41), Offset(275.89, 206.62), Offset(266.39, 189.34), Offset(252.28, 188.57), Offset(249.57, 192.7), Offset(236.97, 191.45), Offset(230.17, 197.14), Offset(229.08, 204.0), Offset(224.94, 202.17), Offset(219.56, 191.79), Offset(211.28, 192.17), Offset(204.15, 183.61), Offset(191.6, 185.05), Offset(181.33, 180.27), Offset(174.65, 180.91), Offset(164.94, 173.76), Offset(154.45, 154.09), Offset(153.65, 126.95), Offset(159.48, 130.7), Offset(159.72, 126.97)],
+        [Offset(370.1, 8.18), Offset(424.72, 5.1), Offset(442.1, 7.84), Offset(412.79, 10.27), Offset(466.09, 12.79), Offset(444.32, 16.63), Offset(450.75, 16.8), Offset(445.26, 21.55), Offset(448.69, 27.64), Offset(439.78, 28.87), Offset(444.91, 30.7), Offset(445.56, 33.63), Offset(442.59, 33.95), Offset(446.19, 36.91), Offset(434.54, 40.32), Offset(438.06, 44.19), Offset(431.13, 43.69), Offset(439.57, 49.44), Offset(429.05, 46.79), Offset(426.77, 50.94), Offset(437.92, 51.28), Offset(389.41, 67.38), Offset(381.06, 76.96), Offset(379.5, 85.87), Offset(375.59, 86.08), Offset(365.94, 83.25), Offset(356.57, 73.7), Offset(350.09, 61.42), Offset(358.69, 51.97), Offset(348.1, 53.07), Offset(349.0, 48.89), Offset(357.25, 49.76), Offset(344.9, 46.02), Offset(348.01, 42.81), Offset(337.26, 32.7), Offset(309.71, 30.82), Offset(301.66, 27.56), Offset(314.54, 26.29), Offset(296.4, 23.99), Offset(317.47, 19.33), Offset(311.05, 16.84), Offset(325.97, 11.14), Offset(360.03, 8.83), Offset(376.33, 11.51), Offset(369.72, 9.66)],
+        [Offset(108.37, 52.72), Offset(108.34, 85.15), Offset(118.19, 89.98), Offset(123.68, 86.94), Offset(138.87, 100.29), Offset(137.4, 104.13), Offset(127.56, 92.68), Offset(111.48, 87.8), Offset(91.35, 83.16), Offset(78.57, 89.12), Offset(81.61, 81.78), Offset(59.91, 100.02), Offset(42.26, 105.5), Offset(61.88, 94.59), Offset(63.77, 89.93), Offset(50.09, 90.79), Offset(48.56, 86.24), Offset(40.7, 84.46), Offset(39.63, 79.05), Offset(42.88, 75.36), Offset(53.41, 73.22), Offset(51.34, 71.02), Offset(53.4, 69.69), Offset(41.78, 70.87), Offset(33.03, 66.66), Offset(43.13, 63.53), Offset(50.9, 65.12), Offset(36.77, 57.38), Offset(38.32, 55.58), Offset(65.05, 47.04)],
+        [Offset(174.65, 180.91), Offset(181.33, 180.27), Offset(191.6, 185.05), Offset(204.15, 183.61), Offset(211.28, 192.17), Offset(219.56, 191.79), Offset(224.94, 202.17), Offset(230.17, 203.9), Offset(228.61, 217.59), Offset(237.71, 230.54), Offset(247.86, 226.61), Offset(249.23, 220.69), Offset(258.86, 219.55), Offset(256.01, 230.14), Offset(247.22, 231.66), Offset(248.71, 237.69), Offset(245.14, 237.7), Offset(243.81, 242.97), Offset(236.97, 237.24), Offset(227.74, 237.56), Offset(208.36, 226.5), Offset(205.48, 214.57), Offset(188.25, 193.26), Offset(185.7, 185.62), Offset(181.18, 183.45), Offset(181.46, 189.09), Offset(196.09, 212.54), Offset(194.36, 214.4), Offset(188.05, 203.41), Offset(180.4, 197.51), Offset(182.88, 194.6), Offset(175.77, 184.01)],
+      ]);
+
+  static Path _southAmerica() => _rings(const [
+        [Offset(351.74, 409.55), Offset(350.59, 403.61), Offset(339.93, 397.3), Offset(351.03, 383.19), Offset(345.01, 370.2), Offset(339.06, 369.28), Offset(338.22, 349.31), Offset(332.89, 349.17), Offset(331.94, 340.61), Offset(318.33, 332.99), Offset(318.5, 326.77), Offset(305.3, 331.46), Offset(304.22, 325.83), Offset(301.94, 327.86), Offset(296.59, 325.73), Offset(294.48, 319.05), Offset(297.52, 311.29), Offset(305.85, 307.92), Offset(306.06, 287.19), Offset(312.39, 286.08), Offset(317.92, 290.38), Offset(323.98, 285.51), Offset(319.96, 279.12), Offset(324.74, 280.1), Offset(331.3, 275.17), Offset(336.03, 288.56), Offset(344.46, 286.84), Offset(344.52, 284.45), Offset(352.95, 285.78), Offset(357.45, 278.61), Offset(361.18, 287.12), Offset(359.17, 292.33), Offset(364.94, 293.92), Offset(365.04, 297.37), Offset(367.15, 295.11), Offset(375.26, 298.45), Offset(376.16, 302.38), Offset(388.95, 303.01), Offset(402.12, 311.95), Offset(402.42, 324.13), Offset(392.57, 338.13), Offset(386.26, 368.75), Offset(367.64, 378.91), Offset(364.2, 391.98), Offset(353.58, 407.57)],
+        [Offset(339.93, 397.3), Offset(337.51, 411.83), Offset(342.25, 420.35), Offset(335.47, 426.62), Offset(326.84, 426.99), Offset(325.71, 434.58), Offset(319.12, 434.7), Offset(323.73, 439.87), Offset(318.94, 443.09), Offset(317.87, 448.4), Offset(313.07, 450.18), Offset(312.28, 452.76), Offset(317.66, 455.99), Offset(307.95, 468.04), Offset(310.69, 473.62), Offset(300.24, 472.44), Offset(296.07, 463.17), Offset(302.16, 447.53), Offset(299.59, 438.81), Offset(306.06, 411.01), Offset(304.07, 401.26), Offset(310.29, 385.86), Offset(309.95, 377.65), Offset(315.91, 368.39), Offset(321.17, 371.72), Offset(325.43, 369.09), Offset(339.51, 379.87), Offset(337.17, 386.63), Offset(345.29, 387.54), Offset(349.64, 381.2), Offset(350.98, 385.94), Offset(343.64, 392.6)],
+      ]);
+
+  static Path _europe() => _rings(const [
+        [Offset(530.63, 90.15), Offset(535.09, 81.75), Offset(533.14, 75.42), Offset(534.94, 72.19), Offset(537.7, 72.24), Offset(537.65, 69.7), Offset(546.58, 58.57), Offset(549.25, 58.58), Offset(549.98, 56.66), Offset(555.22, 57.22), Offset(557.35, 54.81), Offset(565.39, 58.84), Offset(566.4, 65.49), Offset(561.62, 66.47), Offset(558.93, 68.88), Offset(559.36, 70.99), Offset(549.58, 76.73), Offset(547.55, 81.58), Offset(552.19, 85.92), Offset(546.75, 90.62), Offset(544.11, 99.64), Offset(540.74, 99.31), Offset(539.17, 102.04), Offset(535.95, 102.2), Offset(532.74, 95.03)],
+        [Offset(588.29, 113.44), Offset(593.76, 112.64), Offset(598.21, 118.7), Offset(611.3, 122.07), Offset(610.82, 126.78), Offset(606.18, 130.68), Offset(597.12, 133.54), Offset(597.26, 135.39), Offset(587.99, 132.05), Offset(585.41, 132.47), Offset(582.23, 136.92), Offset(578.43, 136.25), Offset(580.17, 132.97), Offset(583.4, 133.02), Offset(579.64, 127.18), Offset(576.45, 125.98), Offset(569.07, 128.49), Offset(561.35, 126.13), Offset(566.45, 119.22), Offset(565.35, 115.25), Offset(570.35, 114.1), Offset(584.88, 116.14), Offset(585.91, 113.65)],
+        [Offset(517.18, 122.54), Offset(522.5, 124.08), Offset(520.74, 128.89), Offset(516.77, 131.98), Offset(520.65, 142.44), Offset(518.14, 144.38), Offset(508.61, 144.57), Offset(508.29, 146.64), Offset(505.07, 147.09), Offset(494.72, 143.37), Offset(496.68, 134.43), Offset(491.77, 129.07), Offset(487.52, 127.74), Offset(487.24, 125.23), Offset(495.51, 125.36), Offset(494.63, 121.46), Offset(497.25, 122.94), Offset(506.98, 116.73), Offset(516.38, 122.61)],
+        [Offset(579.42, 54.95), Offset(579.02, 57.36), Offset(583.27, 59.66), Offset(580.71, 62.26), Offset(583.94, 66.19), Offset(582.07, 69.14), Offset(584.57, 71.71), Offset(583.43, 73.96), Offset(587.54, 76.32), Offset(577.97, 84.47), Offset(563.53, 86.74), Offset(559.23, 83.72), Offset(558.5, 77.22), Offset(570.55, 68.58), Offset(565.46, 64.15), Offset(565.39, 58.84), Offset(557.35, 54.81), Offset(568.71, 56.38), Offset(572.72, 52.33), Offset(580.6, 52.53)],
+        [Offset(586.39, 53.25), Offset(579.42, 54.95), Offset(580.6, 52.53), Offset(577.03, 51.16), Offset(568.71, 56.38), Offset(559.01, 53.9), Offset(555.63, 54.95), Offset(555.22, 57.22), Offset(549.98, 56.66), Offset(537.65, 69.7), Offset(537.7, 72.24), Offset(534.94, 72.19), Offset(533.14, 75.42), Offset(535.09, 81.75), Offset(534.17, 85.8), Offset(530.63, 90.15), Offset(528.77, 88.04), Offset(523.28, 92.02), Offset(515.74, 91.08), Offset(513.87, 79.41), Offset(529.24, 70.74), Offset(541.0, 59.27), Offset(553.29, 52.35), Offset(563.95, 51.03), Offset(568.18, 48.17), Offset(578.24, 47.64), Offset(586.93, 50.16), Offset(583.35, 51.08)],
+        [Offset(479.3, 165.18), Offset(479.17, 156.45), Offset(482.25, 150.41), Offset(477.04, 147.31), Offset(474.9, 148.69), Offset(473.91, 144.74), Offset(477.84, 142.25), Offset(494.72, 143.37), Offset(500.94, 146.28), Offset(508.29, 146.64), Offset(508.44, 148.65), Offset(502.25, 151.67), Offset(499.23, 157.55), Offset(500.31, 159.52), Offset(494.04, 166.64), Offset(487.86, 166.63), Offset(485.06, 169.15), Offset(481.89, 165.71)],
+        [Offset(539.22, 107.73), Offset(541.71, 116.87), Offset(534.0, 119.77), Offset(537.77, 124.56), Offset(535.92, 129.42), Offset(520.74, 128.89), Offset(522.5, 124.08), Offset(518.5, 123.44), Offset(516.79, 120.25), Offset(516.64, 114.3), Offset(519.01, 113.01), Offset(519.72, 107.95), Offset(524.45, 106.82), Offset(523.68, 103.58), Offset(527.56, 103.51), Offset(530.39, 106.87), Offset(534.77, 105.27), Offset(537.91, 106.64)],
+        [Offset(565.23, 107.2), Offset(566.11, 111.41), Offset(564.44, 112.11), Offset(566.75, 118.26), Offset(562.55, 122.49), Offset(563.27, 124.04), Offset(552.53, 122.64), Offset(541.71, 116.87), Offset(539.1, 110.41), Offset(541.12, 106.72), Offset(548.95, 103.96), Offset(564.57, 106.14)],
+      ]);
+
+  static Path _africa() => _rings(const [
+        [Offset(475.88, 198.64), Offset(475.91, 193.65), Offset(496.37, 181.85), Offset(493.97, 171.83), Offset(496.64, 169.95), Offset(523.39, 165.7), Offset(520.9, 175.53), Offset(527.24, 191.64), Offset(525.89, 203.12), Offset(533.33, 212.17), Offset(515.77, 225.51), Offset(508.77, 227.39), Offset(486.32, 206.98)],
+        [Offset(581.5, 308.62), Offset(585.39, 321.86), Offset(579.82, 322.51), Offset(578.81, 333.77), Offset(582.27, 335.1), Offset(582.5, 338.82), Offset(575.46, 333.13), Offset(561.54, 331.33), Offset(560.36, 318.24), Offset(555.81, 317.05), Offset(548.54, 320.93), Offset(545.35, 313.37), Offset(533.84, 313.07), Offset(544.46, 305.29), Offset(554.08, 275.75), Offset(562.24, 279.21), Offset(571.25, 274.98), Offset(582.54, 277.24), Offset(586.59, 285.5), Offset(581.32, 304.46)],
+        [Offset(568.24, 264.73), Offset(560.94, 249.7), Offset(563.96, 239.03), Offset(566.35, 239.27), Offset(566.25, 224.14), Offset(569.44, 224.13), Offset(569.44, 217.24), Offset(602.41, 217.24), Offset(606.69, 231.04), Offset(602.37, 234.63), Offset(594.37, 263.16), Offset(590.95, 250.87), Offset(587.09, 259.28), Offset(574.31, 260.46), Offset(571.64, 257.2), Offset(566.35, 263.38)],
+        [Offset(569.44, 217.24), Offset(569.44, 224.13), Offset(566.22, 225.58), Offset(544.06, 212.38), Offset(539.29, 215.55), Offset(528.62, 209.04), Offset(525.89, 203.12), Offset(526.34, 188.59), Offset(531.91, 178.84), Offset(553.02, 188.74), Offset(557.93, 180.32), Offset(569.23, 183.11), Offset(569.44, 204.54)],
+      ]);
+
+  static Path _asia() => _rings(const [
+        [Offset(722.94, 147.07), Offset(722.13, 138.22), Offset(729.05, 136.07), Offset(731.06, 129.9), Offset(736.57, 131.03), Offset(738.25, 126.01), Offset(743.75, 123.11), Offset(752.7, 131.42), Offset(752.63, 136.94), Offset(764.74, 140.55), Offset(767.64, 145.77), Offset(791.57, 149.66), Offset(803.45, 146.48), Offset(810.64, 142.27), Offset(810.76, 137.58), Offset(815.18, 138.59), Offset(826.17, 132.16), Offset(832.4, 132.09), Offset(827.96, 127.36), Offset(820.79, 127.12), Offset(824.11, 121.07), Offset(831.36, 120.2), Offset(835.38, 113.92), Offset(833.83, 111.19), Offset(839.57, 108.86), Offset(849.85, 111.06), Offset(854.6, 121.52), Offset(863.85, 128.31), Offset(875.07, 125.94), Offset(871.58, 134.08), Offset(869.71, 137.43), Offset(863.96, 138.04), Offset(862.89, 146.91), Offset(861.1, 144.88), Offset(856.13, 150.11), Offset(852.41, 148.91), Offset(836.26, 158.97), Offset(837.89, 151.91), Offset(826.48, 159.53), Offset(832.51, 164.98), Offset(835.62, 162.52), Offset(839.88, 163.95), Offset(830.98, 172.72), Offset(838.63, 183.82), Offset(838.01, 195.77), Offset(829.6, 208.46), Offset(821.92, 214.54), Offset(807.74, 219.32), Offset(805.25, 223.16), Offset(805.18, 219.33), Offset(797.34, 217.89), Offset(792.58, 212.58), Offset(782.37, 216.14), Offset(782.79, 220.09), Offset(775.67, 216.83), Offset(774.06, 210.13), Offset(771.12, 210.7), Offset(774.12, 198.25), Offset(767.36, 195.13), Offset(766.99, 191.54), Offset(756.95, 196.91), Offset(750.04, 195.53), Offset(746.71, 198.97), Offset(746.47, 196.25), Offset(738.4, 195.85), Offset(718.72, 184.43), Offset(719.2, 174.75), Offset(711.65, 169.32), Offset(704.65, 157.13), Offset(722.55, 147.85)],
+        [Offset(742.67, 123.4), Offset(736.57, 131.03), Offset(731.06, 129.9), Offset(729.05, 136.07), Offset(722.13, 138.22), Offset(722.94, 147.07), Offset(706.15, 143.8), Offset(704.14, 146.55), Offset(697.74, 145.85), Offset(690.65, 152.87), Offset(685.32, 151.14), Offset(680.28, 142.32), Offset(672.26, 143.09), Offset(662.51, 135.91), Offset(655.36, 137.95), Offset(655.47, 150.66), Offset(650.22, 147.16), Offset(645.84, 149.02), Offset(639.74, 139.28), Offset(647.34, 137.04), Offset(647.34, 131.54), Offset(636.39, 133.11), Offset(629.07, 126.23), Offset(632.08, 119.12), Offset(634.94, 121.12), Offset(641.02, 114.85), Offset(654.77, 118.55), Offset(670.38, 117.93), Offset(666.58, 113.93), Offset(671.39, 110.41), Offset(670.66, 106.88), Offset(691.86, 102.12), Offset(703.96, 108.66), Offset(713.59, 105.21), Offset(722.32, 117.71), Offset(731.62, 117.0), Offset(741.19, 121.29)],
+        [Offset(770.35, 195.65), Offset(769.82, 199.71), Offset(764.24, 201.47), Offset(757.42, 217.1), Offset(755.96, 211.63), Offset(753.22, 212.06), Offset(756.6, 206.98), Offset(749.78, 205.97), Offset(746.01, 201.91), Offset(746.91, 218.31), Offset(741.6, 218.98), Offset(740.28, 223.62), Offset(723.12, 238.28), Offset(721.83, 257.39), Offset(715.39, 265.64), Offset(704.26, 237.96), Offset(701.75, 219.46), Offset(695.75, 221.11), Offset(689.38, 211.41), Offset(697.34, 209.12), Offset(693.1, 200.2), Offset(699.38, 196.85), Offset(709.05, 181.82), Offset(704.86, 174.77), Offset(716.22, 170.71), Offset(719.2, 174.75), Offset(718.72, 184.43), Offset(725.31, 189.02), Offset(722.47, 193.81), Offset(736.81, 200.94), Offset(744.61, 202.02), Offset(746.47, 196.25), Offset(749.29, 200.97), Offset(755.65, 200.56), Offset(754.71, 197.34), Offset(762.68, 192.15), Offset(766.99, 191.54), Offset(767.36, 195.13)],
+        [Offset(743.75, 123.11), Offset(756.21, 117.92), Offset(770.17, 121.63), Offset(774.62, 113.63), Offset(801.32, 123.16), Offset(824.11, 121.07), Offset(821.51, 128.53), Offset(827.96, 127.36), Offset(832.7, 130.87), Offset(815.18, 138.59), Offset(810.76, 137.58), Offset(810.64, 142.27), Offset(806.7, 145.27), Offset(791.57, 149.66), Offset(767.64, 145.77), Offset(764.74, 140.55), Offset(752.63, 136.94), Offset(750.78, 128.64), Offset(744.48, 125.52)],
+        [Offset(597.1, 191.87), Offset(605.55, 187.9), Offset(602.78, 184.45), Offset(612.22, 183.14), Offset(624.19, 192.49), Offset(634.49, 194.65), Offset(644.45, 213.79), Offset(654.63, 217.24), Offset(652.78, 224.14), Offset(636.44, 228.91), Offset(630.56, 234.66), Offset(620.5, 232.48), Offset(618.83, 236.73), Offset(596.76, 193.25)],
+        [Offset(634.91, 189.91), Offset(626.16, 175.97), Offset(627.99, 170.08), Offset(622.53, 157.14), Offset(628.18, 159.51), Offset(633.5, 156.61), Offset(636.67, 163.51), Offset(645.18, 166.55), Offset(659.25, 161.97), Offset(669.79, 167.27), Offset(668.16, 179.37), Offset(671.61, 187.12), Offset(669.1, 190.24), Offset(675.88, 200.84), Offset(670.83, 206.63), Offset(659.44, 204.35), Offset(656.92, 199.51), Offset(651.99, 201.79), Offset(643.11, 197.01), Offset(639.21, 189.15), Offset(635.95, 188.56)],
+        [Offset(716.22, 170.71), Offset(704.86, 174.77), Offset(709.05, 181.82), Offset(699.38, 196.85), Offset(693.1, 200.2), Offset(697.34, 209.12), Offset(689.38, 211.41), Offset(684.37, 205.43), Offset(670.83, 206.63), Offset(675.88, 200.84), Offset(669.1, 190.24), Offset(684.3, 190.04), Offset(685.94, 185.16), Offset(692.55, 183.1), Offset(699.57, 167.21), Offset(708.77, 165.06), Offset(711.65, 169.32)],
+        [Offset(624.37, 164.93), Offset(602.05, 166.15), Offset(600.42, 169.58), Offset(600.45, 166.72), Offset(596.43, 166.22), Offset(582.5, 168.47), Offset(576.78, 166.69), Offset(572.7, 157.02), Offset(581.22, 150.97), Offset(593.09, 148.21), Offset(606.52, 151.9), Offset(618.39, 149.71), Offset(624.43, 156.16)],
+        [Offset(684.77, 164.27), Offset(692.21, 165.0), Offset(696.69, 160.39), Offset(699.57, 166.42), Offset(703.5, 163.81), Offset(708.77, 165.06), Offset(697.95, 168.71), Offset(698.93, 171.89), Offset(694.25, 175.79), Offset(692.55, 183.1), Offset(685.94, 185.16), Offset(684.3, 190.04), Offset(673.75, 192.0), Offset(669.1, 190.24), Offset(671.61, 187.12), Offset(668.16, 179.37), Offset(670.03, 170.17), Offset(674.96, 171.02), Offset(683.94, 164.16)],
+        [Offset(778.1, 222.7), Offset(770.49, 229.5), Offset(774.73, 237.32), Offset(772.76, 240.95), Offset(776.63, 252.09), Offset(773.76, 258.85), Offset(769.9, 234.73), Offset(764.91, 238.92), Offset(761.64, 237.8), Offset(762.01, 230.3), Offset(756.58, 221.82), Offset(759.24, 210.07), Offset(761.41, 210.86), Offset(764.24, 201.47), Offset(769.82, 199.71), Offset(771.98, 195.39), Offset(774.09, 203.73), Offset(771.12, 210.7), Offset(774.06, 210.13), Offset(775.67, 216.83), Offset(780.97, 217.76), Offset(778.69, 221.43)],
+      ]);
+
+  static Path _australia() => _rings(const [
+        [Offset(850.41, 404.19), Offset(843.5, 409.97), Offset(833.04, 410.26), Offset(827.85, 414.02), Offset(819.52, 411.02), Offset(821.36, 402.11), Offset(814.83, 383.16), Offset(817.31, 383.79), Offset(814.98, 377.19), Offset(817.08, 368.12), Offset(817.29, 370.75), Offset(824.2, 364.49), Offset(835.71, 360.98), Offset(849.13, 342.17), Offset(852.96, 340.75), Offset(860.06, 344.72), Offset(862.83, 336.33), Offset(868.26, 334.88), Offset(867.66, 331.48), Offset(875.83, 335.34), Offset(879.15, 333.99), Offset(876.39, 344.82), Offset(889.49, 354.18), Offset(895.88, 329.89), Offset(899.78, 343.27), Offset(903.82, 344.78), Offset(906.63, 358.48), Offset(913.47, 363.42), Offset(925.38, 383.0), Offset(924.7, 402.21), Offset(916.66, 422.16), Offset(906.44, 427.71), Offset(902.87, 423.78), Offset(898.92, 426.93), Offset(890.66, 424.2), Offset(883.67, 415.9), Offset(883.91, 411.67), Offset(880.08, 414.69), Offset(882.81, 406.55), Offset(877.75, 413.41), Offset(872.98, 405.58), Offset(864.8, 401.71), Offset(853.06, 404.42)],
+      ]);
+
+}
